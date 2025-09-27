@@ -1,0 +1,2154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CONSMALLIDATE - Customs Consolidation Solutions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #0A0E27;
+            color: white;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Background geometric shapes */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.02) 30%, rgba(255,255,255,0.02) 70%, transparent 70%),
+                linear-gradient(-45deg, transparent 30%, rgba(255,255,255,0.01) 30%, rgba(255,255,255,0.01) 70%, transparent 70%);
+            background-size: 200px 200px, 150px 150px;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 40px;
+            position: relative;
+            z-index: 10;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        nav:hover {
+            background: rgba(10, 14, 39, 0.98);
+            border-bottom-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            width: 30px;
+            height: 30px;
+            background: white;
+            position: relative;
+            opacity: 0.9;
+        }
+
+        .logo-icon::before {
+            content: '';
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            width: 20px;
+            height: 20px;
+            background: white;
+            clip-path: polygon(0 0, 100% 0, 100% 70%, 70% 100%, 0 100%);
+        }
+
+        .logo-icon::after {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            width: 14px;
+            height: 14px;
+            background: #0A0E27;
+            clip-path: polygon(0 0, 100% 0, 100% 70%, 70% 100%, 0 100%);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 45px;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            padding: 8px 16px;
+            border-radius: 8px;
+        }
+
+        .nav-menu a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #ffffff, #e0e7ff);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-menu a:hover {
+            color: #e0e7ff;
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-menu a:hover::before {
+            width: 80%;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: calc(100vh - 100px);
+            padding: 40px 40px 60px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            width: 100%;
+            max-width: 1600px;
+            z-index: 3;
+            margin-top: 80px;
+            position: relative;
+        }
+
+        .hero-image {
+            position: absolute;
+            right: 8%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 45%;
+            max-width: 650px;
+            height: auto;
+            z-index: 1;
+            opacity: 0.5;
+            filter: brightness(1.2) contrast(1.3) saturate(1.5) hue-rotate(10deg);
+            transition: all 0.6s ease;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-image:hover {
+            opacity: 0.6;
+            transform: translateY(-50%) scale(1.02);
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 40px;
+            letter-spacing: -1px;
+            position: relative;
+            text-align: left;
+            width: 100%;
+            animation: slideInLeft 1s ease-out 0.2s both;
+            background: linear-gradient(135deg, #ffffff 0%, #e0e7ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero h1::before {
+            content: '■';
+            position: absolute;
+            left: -30px;
+            top: 0;
+            font-size: 1.2rem;
+            color: white;
+        }
+
+        .hero-description {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            opacity: 0.9;
+            margin-bottom: 40px;
+            max-width: 600px;
+            position: relative;
+            z-index: 3;
+            font-weight: 400;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 0.9;
+                transform: translateY(0);
+            }
+        }
+
+        .newsletter-cta {
+            position: absolute;
+            bottom: 60px;
+            left: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .newsletter-text {
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .arrow-down {
+            font-size: 2.5rem;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(10px);
+            }
+            60% {
+                transform: translateY(5px);
+            }
+        }
+
+
+        .cta-button {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            color: #0A0E27;
+            padding: 18px 40px;
+            font-size: 1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
+            z-index: 100;
+            margin-top: 20px;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 1s ease-out 0.8s both;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(255, 255, 255, 0.4);
+            background: linear-gradient(135deg, #ffffff 0%, #e0e7ff 100%);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .cta-button.secondary {
+            background: linear-gradient(135deg, #0A0E27 0%, #1a1f3a 100%);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .cta-button.secondary:hover {
+            background: linear-gradient(135deg, #1a1f3a 0%, #0A0E27 100%);
+            border-color: rgba(255, 255, 255, 0.5);
+            box-shadow: 0 20px 50px rgba(10, 14, 39, 0.4);
+        }
+
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        /* Contact Modal */
+        .contact-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .contact-modal.active {
+            display: flex;
+        }
+
+        .contact-form {
+            background: #0A0E27;
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-width: 600px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .contact-form h2 {
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .contact-form p {
+            margin-bottom: 30px;
+            opacity: 0.8;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .contact-form input::placeholder,
+        .contact-form textarea::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .contact-form textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .contact-form button {
+            background: white;
+            color: #0A0E27;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .contact-form button:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Consolidation Form Styles */
+        .consolidation-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .consolidation-modal.active {
+            display: block;
+        }
+
+        .consolidation-form {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+            position: relative;
+            color: #0A0E27;
+        }
+
+        .consolidation-form h2 {
+            color: #0A0E27;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .consolidation-form > p {
+            color: #0A0E27;
+            opacity: 0.7;
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        .form-section {
+            margin-bottom: 40px;
+            padding: 30px;
+            background: rgba(10, 14, 39, 0.02);
+            border-radius: 15px;
+            border: 1px solid rgba(10, 14, 39, 0.1);
+        }
+
+        .form-section h3 {
+            color: #0A0E27;
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(10, 14, 39, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-section input,
+        .form-section textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid rgba(10, 14, 39, 0.1);
+            border-radius: 10px;
+            font-size: 1rem;
+            background: white;
+            color: #0A0E27;
+            transition: all 0.3s ease;
+            margin-bottom: 15px;
+        }
+
+        .form-section input:focus,
+        .form-section textarea:focus {
+            outline: none;
+            border-color: #0A0E27;
+            box-shadow: 0 0 0 3px rgba(10, 14, 39, 0.1);
+        }
+
+        .checkbox-group {
+            margin-bottom: 20px;
+        }
+
+        .checkbox-group > label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #0A0E27;
+        }
+
+        .checkbox-options {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .checkbox-options label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        .checkbox-options input[type="radio"],
+        .checkbox-options input[type="checkbox"] {
+            width: auto;
+            margin: 0;
+        }
+
+        .document-checklist {
+            margin-bottom: 20px;
+        }
+
+        .document-checklist label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+
+        .submit-button {
+            background: linear-gradient(135deg, #0A0E27 0%, #1a1f3a 100%);
+            color: white;
+            padding: 18px 40px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .submit-button:hover {
+            background: linear-gradient(135deg, #1a1f3a 0%, #0A0E27 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(10, 14, 39, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .consolidation-form {
+                margin: 10px;
+                padding: 20px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .checkbox-options {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+
+        /* Process Timeline Section */
+        .process-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #0A0E27 0%, #1a1f3a 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .process-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255,255,255,0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255,255,255,0.02) 0%, transparent 50%);
+            z-index: 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .blog-section .section-header h2 {
+            color: #0A0E27;
+        }
+
+        .blog-section .section-header p {
+            color: #0A0E27;
+            opacity: 0.7;
+        }
+
+        /* Carousel Container */
+        .carousel-container {
+            position: relative;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .carousel-wrapper {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            will-change: transform;
+        }
+
+        .carousel-item {
+            min-width: 100%;
+            padding: 60px 80px;
+            display: flex;
+            flex-direction: column;
+            opacity: 0.3;
+            transform: scale(0.9);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .carousel-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.02) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+
+        .carousel-item.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .carousel-item.active::before {
+            opacity: 1;
+        }
+
+        .phase-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 40px;
+            gap: 30px;
+        }
+
+        .phase-number {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #0A0E27;
+            flex-shrink: 0;
+            box-shadow: 0 15px 40px rgba(255, 255, 255, 0.2);
+        }
+
+        .phase-header h3 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: white;
+            margin: 0;
+            letter-spacing: -1px;
+        }
+
+        .phase-content {
+            flex: 1;
+        }
+
+        .phase-content p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .phase-content ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 30px;
+        }
+
+        .phase-content li {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 12px;
+            font-size: 1rem;
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        .phase-content li::before {
+            content: '■';
+            position: absolute;
+            left: 0;
+            color: white;
+            font-size: 1rem;
+            top: 2px;
+        }
+
+        .output {
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 4px solid white;
+            padding: 20px 30px;
+            border-radius: 10px;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* Navigation Controls */
+        .carousel-controls {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            transform: translateY(-50%);
+            display: flex;
+            justify-content: space-between;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .carousel-btn {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            pointer-events: all;
+            backdrop-filter: blur(10px);
+        }
+
+        .carousel-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.4);
+            transform: scale(1.1);
+        }
+
+        .carousel-btn:active {
+            transform: scale(0.95);
+        }
+
+        .prev-btn {
+            margin-left: -30px;
+        }
+
+        .next-btn {
+            margin-right: -30px;
+        }
+
+        /* Phase Indicators */
+        .phase-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .indicator.active {
+            background: white;
+            transform: scale(1.3);
+        }
+
+        .indicator:hover {
+            background: rgba(255, 255, 255, 0.6);
+            transform: scale(1.1);
+        }
+
+        /* Footer Styles */
+        .footer {
+            background: linear-gradient(135deg, #0A0E27 0%, #1a1f3a 100%);
+            color: white;
+            padding: 60px 0 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 30% 20%, rgba(255,255,255,0.02) 0%, transparent 50%),
+                radial-gradient(circle at 70% 80%, rgba(255,255,255,0.01) 0%, transparent 50%);
+            z-index: 0;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .footer-section h4 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .footer-section p {
+            opacity: 0.8;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-section ul li a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .footer-section ul li a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .contact-info p {
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            opacity: 0.8;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 30px;
+        }
+
+        .footer-bottom-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-bottom p {
+            opacity: 0.6;
+            font-size: 0.9rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        /* Blog Section - Hidden */
+        .blog-section {
+            display: none;
+        }
+
+        .blog-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 30% 20%, rgba(10, 14, 39, 0.02) 0%, transparent 50%),
+                radial-gradient(circle at 70% 80%, rgba(10, 14, 39, 0.01) 0%, transparent 50%);
+            z-index: 0;
+        }
+
+        .blog-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .blog-placeholder {
+            background: rgba(10, 14, 39, 0.02);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(10, 14, 39, 0.1);
+            border-radius: 20px;
+            padding: 60px 40px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease-out both;
+        }
+
+        .blog-placeholder::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(10, 14, 39, 0.05) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .blog-placeholder:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: rgba(10, 14, 39, 0.3);
+            box-shadow: 0 25px 80px rgba(10, 14, 39, 0.2), 0 0 0 1px rgba(10, 14, 39, 0.1);
+            background: rgba(10, 14, 39, 0.05);
+        }
+
+        .blog-placeholder:hover::before {
+            opacity: 1;
+        }
+
+        .blog-placeholder-icon {
+            width: 100px;
+            height: 100px;
+            background: #0A0E27;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            font-size: 3rem;
+            box-shadow: 0 10px 30px rgba(10, 14, 39, 0.2);
+        }
+
+        .blog-placeholder h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #0A0E27;
+        }
+
+        .blog-placeholder p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            opacity: 0.8;
+            margin-bottom: 30px;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            color: #0A0E27;
+        }
+
+        .blog-placeholder-cta {
+            margin-top: 30px;
+        }
+
+        /* About Us Section */
+        .about-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #1a1f3a 0%, #0A0E27 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 25% 25%, rgba(255,255,255,0.03) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(255,255,255,0.02) 0%, transparent 50%);
+            z-index: 0;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .about-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease-out both;
+        }
+
+        .about-card:nth-child(1) { animation-delay: 0.1s; }
+        .about-card:nth-child(2) { animation-delay: 0.2s; }
+        .about-card:nth-child(3) { animation-delay: 0.3s; }
+
+        .about-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .about-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .about-card:hover::before {
+            opacity: 1;
+        }
+
+        .about-icon {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            font-size: 2rem;
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
+        }
+
+        .icon-people::before {
+            content: '◯';
+            font-size: 1.5rem;
+            color: #0A0E27;
+            font-weight: bold;
+            position: relative;
+        }
+
+        .icon-people::after {
+            content: '◯';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) translateX(-6px);
+            font-size: 1rem;
+            color: #0A0E27;
+            font-weight: bold;
+        }
+
+        .icon-target::before {
+            content: '●';
+            font-size: 1.2rem;
+            color: #0A0E27;
+            position: relative;
+        }
+
+        .icon-target::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 35px;
+            height: 35px;
+            border: 2px solid #0A0E27;
+            border-radius: 50%;
+            background: transparent;
+        }
+
+        .icon-gear::before {
+            content: '⚙';
+            font-size: 1.8rem;
+            color: #0A0E27;
+            font-weight: bold;
+        }
+
+        .about-card h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .about-card p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            opacity: 0.9;
+            margin-bottom: 0;
+        }
+
+        .about-card ul {
+            list-style: none;
+            padding: 0;
+            text-align: left;
+        }
+
+        .about-card ul li {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            opacity: 0.9;
+            margin-bottom: 15px;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .about-card ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+
+            .hero-description {
+                font-size: 1.2rem;
+                margin-bottom: 30px;
+            }
+
+            .hero-image {
+                width: 40%;
+                right: 5%;
+                opacity: 0.3;
+            }
+
+            .section-header h2 {
+                font-size: 2.5rem;
+            }
+
+            .carousel-container {
+                padding: 0 20px;
+            }
+
+            .carousel-item {
+                padding: 40px 40px;
+            }
+
+            .phase-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+
+            .phase-header h3 {
+                font-size: 2rem;
+            }
+
+            .phase-number {
+                width: 60px;
+                height: 60px;
+                font-size: 1.4rem;
+            }
+
+            .carousel-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+
+            .prev-btn {
+                margin-left: -25px;
+            }
+
+            .next-btn {
+                margin-right: -25px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .nav-menu {
+                gap: 25px;
+                font-size: 0.85rem;
+            }
+
+            .hero {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+                text-align: left;
+            }
+
+            .hero h1::before {
+                display: none;
+            }
+
+            .hero-description {
+                font-size: 1.1rem;
+                margin-bottom: 25px;
+                max-width: 100%;
+            }
+
+            .hero-image {
+                width: 55%;
+                right: 0%;
+                top: 40%;
+                opacity: 0.25;
+                max-width: 400px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+                gap: 30px;
+            }
+
+            .footer-bottom-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .about-card {
+                padding: 30px;
+            }
+
+            .blog-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .blog-placeholder {
+                padding: 40px 30px;
+            }
+
+            .about-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+                margin-bottom: 20px;
+            }
+
+            .about-card h3 {
+                font-size: 1.5rem;
+            }
+
+            .cta-button {
+                padding: 15px 30px;
+                font-size: 0.9rem;
+                margin-top: 20px;
+            }
+
+            .newsletter-form,
+            .contact-form {
+                padding: 30px 20px;
+            }
+
+            .footer-container {
+                padding: 0 20px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                text-align: center;
+            }
+
+            .footer-section h3,
+            .footer-section h4 {
+                margin-bottom: 15px;
+            }
+
+            .footer-links {
+                justify-content: center;
+                gap: 20px;
+            }
+
+            .about-section {
+                padding: 60px 0;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 25px;
+                margin-top: 40px;
+            }
+
+            .about-card {
+                padding: 25px;
+            }
+
+            .about-card h3 {
+                font-size: 1.4rem;
+                margin-bottom: 15px;
+            }
+
+            .about-card p,
+            .about-card ul li {
+                font-size: 1rem;
+            }
+
+            .blog-section {
+                padding: 60px 0;
+            }
+
+            .blog-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+                margin-top: 40px;
+            }
+
+            .blog-placeholder {
+                padding: 30px 25px;
+            }
+
+            .blog-placeholder h3 {
+                font-size: 1.6rem;
+                margin-bottom: 15px;
+            }
+
+            .blog-placeholder p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">
+            <div class="logo-icon"></div>
+            CONSMALLIDATE
+        </div>
+        <ul class="nav-menu">
+            <li><a href="#home">HOME</a></li>
+            <li><a href="#process">PROCESS</a></li>
+            <li><a href="#about">ABOUT US</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>DESIGNING & IMPLEMENTING CUSTOMS CONSOLIDATION SOLUTIONS FOR POST DE MINIMIS AFFECTED IMPORTERS</h1>
+            <p class="hero-description">CONSMALLIDATE helps small and mid-sized importers cut costs and simplify shipping by designing custom consolidation programs. We analyze your shipments, connect you with the right 3PL partners, and build processes that reduce fees and improve efficiency. Our focus is on practical results: lower costs, fewer errors, and a smoother import operation.</p>
+            <div class="hero-buttons">
+                <a href="https://calendly.com/joshjackman-de-minimis/30min" target="_blank" class="cta-button">BOOK A CALL</a>
+                <button class="cta-button secondary" onclick="openConsolidationForm()">CONSOLIDATION FORM</button>
+            </div>
+        </div>
+
+        <!-- Hero Background Image -->
+        <div class="hero-image">
+            <img src="factory-tractor.webp" alt="Factory and logistics operations" />
+        </div>
+        
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>About CONSMALLIDATE</h2>
+                <p>Your strategic partner in customs consolidation solutions</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-card">
+                    <div class="about-icon">
+                        <span class="icon-people"></span>
+                    </div>
+                    <h3>Who We Are</h3>
+                    <p>CONSMALLIDATE designs and implements custom consolidation programs for small and mid-sized importers. We are not a freight forwarder or a 3PL. We act as the design layer between importers and partners to make consolidation work.</p>
+                </div>
+                
+                <div class="about-card">
+                    <div class="about-icon">
+                        <span class="icon-target"></span>
+                    </div>
+                    <h3>Why We Exist</h3>
+                    <p>Recent changes to trade rules have raised costs and added complexity for importers. Large forwarders focus on high-volume clients while smaller businesses are left with costly options. Our role is to give smaller importers the same level of savings and structure that big companies enjoy.</p>
+                </div>
+                
+                <div class="about-card">
+                    <div class="about-icon">
+                        <span class="icon-gear"></span>
+                    </div>
+                    <h3>What We Do</h3>
+                    <ul>
+                        <li>Shipping Intelligence Audit to analyze shipment patterns and costs</li>
+                        <li>Design and partner matching with vetted 3PLs</li>
+                        <li>Supplier enablement with clear SOPs and training</li>
+                        <li>Launch and ongoing optimization for continued savings</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Timeline Section -->
+    <section id="process" class="process-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our 6-Phase Consolidation Build-Out Process</h2>
+                <p>Comprehensive approach to designing and implementing customs consolidation solutions</p>
+            </div>
+            
+            <div class="carousel-container">
+                <div class="carousel-wrapper">
+                    <div class="carousel-track" id="carouselTrack">
+                        <div class="carousel-item active" data-phase="1">
+                            <div class="phase-header">
+                                <div class="phase-number">01</div>
+                                <h3>Shipping Intelligence Audit</h3>
+                            </div>
+                            <div class="phase-content">
+                                <p>Before designing any solution, we need to understand your specific situation. We conduct a comprehensive analysis of your shipping ecosystem:</p>
+                                <ul>
+                                    <li>Volume & Frequency Mapping: Identify your shipment patterns across suppliers, products, and timing windows</li>
+                                    <li>Cost Baseline Assessment: Document your current per-package costs, including all hidden fees and surcharges</li>
+                                    <li>Supplier Geography Analysis: Map your supplier locations to identify natural consolidation clusters</li>
+                                    <li>Timing Flexibility Review: Determine which shipments can accommodate ocean freight timelines vs. those requiring expedited service</li>
+                                    <li>Product Compatibility Study: Assess which products can safely share container space based on handling requirements and compliance regulations</li>
+                                </ul>
+                                <div class="output">
+                                    <strong>Output:</strong> Detailed report showing exactly where consolidation opportunities exist and projected cost savings.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="carousel-item" data-phase="2">
+                            <div class="phase-header">
+                                <div class="phase-number">02</div>
+                                <h3>Strategic 3PL Partner Matching</h3>
+                            </div>
+                            <div class="phase-content">
+                                <p>Not all 3PLs are created equal, and the wrong partner can derail your entire consolidation strategy. We identify and vet partners based on your specific needs:</p>
+                                <ul>
+                                    <li>Origin Capability Assessment: Evaluate 3PLs with proven operations in your supplier regions</li>
+                                    <li>Service Level Verification: Confirm they can meet your timing, tracking, and communication requirements</li>
+                                    <li>Rate Structure Negotiation: Secure competitive pricing that makes consolidation financially viable</li>
+                                    <li>Compliance Expertise Validation: Ensure they understand your product-specific import regulations</li>
+                                    <li>Scalability Evaluation: Verify they can handle your volume growth without service degradation</li>
+                                </ul>
+                                <div class="output">
+                                    <strong>Output:</strong> Shortlist of qualified 3PL partners with detailed capability comparisons and negotiated rate proposals.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="carousel-item" data-phase="3">
+                            <div class="phase-header">
+                                <div class="phase-number">03</div>
+                                <h3>Custom Workflow Architecture</h3>
+                            </div>
+                            <div class="phase-content">
+                                <p>Generic consolidation processes fail. We design workflows tailored to your operations:</p>
+                                <ul>
+                                    <li>Supplier Coordination Protocol: Create step-by-step procedures for how suppliers prepare and deliver goods for consolidation</li>
+                                    <li>Consolidation Trigger Rules: Define exactly when to close a consolidation group and ship (based on volume, timing, or value thresholds)</li>
+                                    <li>Documentation Flow Design: Map out all required paperwork, who creates it, and when it's submitted</li>
+                                    <li>Exception Handling Procedures: Establish protocols for urgent shipments, damaged goods, or supplier delays</li>
+                                    <li>Quality Control Checkpoints: Build in verification steps to prevent errors before they become costly problems</li>
+                                </ul>
+                                <div class="output">
+                                    <strong>Output:</strong> Complete process documentation with workflow diagrams, decision trees, and standard operating procedures.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="carousel-item" data-phase="4">
+                            <div class="phase-header">
+                                <div class="phase-number">04</div>
+                                <h3>Supplier Enablement & Training</h3>
+                            </div>
+                            <div class="phase-content">
+                                <p>Your suppliers make or break consolidation success. We ensure they understand and can execute their role:</p>
+                                <ul>
+                                    <li>Visual Training Materials: Create supplier guides with photos, diagrams, and clear instructions in their language</li>
+                                    <li>Labeling & Packaging Standards: Provide specific requirements for how goods should be marked and prepared</li>
+                                    <li>Communication Channels Setup: Establish direct lines between suppliers, 3PLs, and your team</li>
+                                    <li>Feedback Integration: Gather supplier input and adjust processes to reduce friction</li>
+                                </ul>
+                                <div class="output">
+                                    <strong>Output:</strong> Trained supplier network ready to execute consolidation procedures correctly and consistently.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="carousel-item" data-phase="5">
+                            <div class="phase-header">
+                                <div class="phase-number">05</div>
+                                <h3>Launch & Performance Monitoring</h3>
+                            </div>
+                            <div class="phase-content">
+                                <p>Implementation is where theory meets reality. We manage your first consolidations hands-on:</p>
+                                <ul>
+                                    <li>First Consolidation Oversight: Direct management of initial shipments to ensure smooth execution</li>
+                                    <li>Cost Validation: Verify actual savings match projections and identify any unexpected costs</li>
+                                    <li>Timeline Tracking: Monitor delivery performance against expectations</li>
+                                    <li>Stakeholder Communication: Keep your team informed throughout the process</li>
+                                </ul>
+                                <div class="output">
+                                    <strong>Output:</strong> Successfully executed consolidations with documented learnings and refinements.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="carousel-item" data-phase="6">
+                            <div class="phase-header">
+                                <div class="phase-number">06</div>
+                                <h3>Continuous Optimization</h3>
+                            </div>
+                            <div class="phase-content">
+                                <p>Consolidation isn't set-it-and-forget-it. Markets change, suppliers change, your business changes:</p>
+                                <ul>
+                                    <li>Monthly Performance Analysis: Review consolidation efficiency, costs, and service levels</li>
+                                    <li>Rate Benchmarking: Regularly compare your 3PL rates against market to ensure competitiveness</li>
+                                    <li>Process Refinement: Identify bottlenecks and implement improvements</li>
+                                    <li>Capacity Planning: Adjust consolidation strategies as your volumes grow or shift</li>
+                                    <li>Strategic Adaptation: Modify approach as trade regulations, supplier relationships, or business needs evolve</li>
+                                </ul>
+                                <div class="output">
+                                    <strong>Output:</strong> Continuously improving consolidation operation that scales with your business.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Controls -->
+                <div class="carousel-controls">
+                    <button class="carousel-btn prev-btn" onclick="changeSlide(-1)">
+                        <span>‹</span>
+                    </button>
+                    <button class="carousel-btn next-btn" onclick="changeSlide(1)">
+                        <span>›</span>
+                    </button>
+                </div>
+
+                <!-- Phase Indicators -->
+                <div class="phase-indicators">
+                    <button class="indicator active" onclick="goToSlide(0)" data-slide="0"></button>
+                    <button class="indicator" onclick="goToSlide(1)" data-slide="1"></button>
+                    <button class="indicator" onclick="goToSlide(2)" data-slide="2"></button>
+                    <button class="indicator" onclick="goToSlide(3)" data-slide="3"></button>
+                    <button class="indicator" onclick="goToSlide(4)" data-slide="4"></button>
+                    <button class="indicator" onclick="goToSlide(5)" data-slide="5"></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog" class="blog-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Industry Insights & Updates</h2>
+                <p>Stay informed with the latest trends and insights in customs consolidation</p>
+            </div>
+            
+            <div class="blog-content">
+                <div class="blog-grid">
+                    <!-- Blog posts will be added here -->
+                    <div class="blog-placeholder">
+                        <div class="blog-placeholder-icon">
+                            <span class="icon-blog">📝</span>
+                        </div>
+                        <h3>Coming Soon</h3>
+                        <p>We're preparing valuable content about customs consolidation, trade regulations, and industry best practices. Check back soon for our first blog post!</p>
+                        <div class="blog-placeholder-cta">
+                            <a href="https://calendly.com/joshjackman-de-minimis/30min" target="_blank" class="cta-button">Get Notified</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>CONSMALLIDATE</h3>
+                    <p>Designing & implementing customs consolidation solutions for post de minimis affected importers.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#process">6-Phase Process</a></li>
+                        <li><a href="https://calendly.com/joshjackman-de-minimis/30min" target="_blank">Consultation</a></li>
+                        <li><a href="https://calendly.com/joshjackman-de-minimis/30min" target="_blank">Implementation</a></li>
+                        <li><a href="https://calendly.com/joshjackman-de-minimis/30min" target="_blank">Optimization</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="https://calendly.com/joshjackman-de-minimis/30min" target="_blank">Contact</a></li>
+                        <li><a href="https://calendly.com/joshjackman-de-minimis/30min" target="_blank">Careers</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <div class="contact-info">
+                        <p>📧 joshjackman@de-minimis.ai</p>
+                        <p>📞 (515) 528-5999</p>
+                        <p>📍 32 N Gould St, Sheridan, WY 82801</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2024 CONSMALLIDATE. All rights reserved.</p>
+                    <div class="footer-links">
+                        <a href="https://calendly.com/joshjackman-de-minimis/30min" target="_blank">Privacy Policy</a>
+                        <a href="https://calendly.com/joshjackman-de-minimis/30min" target="_blank">Terms of Service</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Contact Modal -->
+    <div class="contact-modal" id="contactModal">
+        <div class="contact-form">
+            <button class="close-modal" onclick="closeContactModal()">&times;</button>
+            <h2>Book a Call</h2>
+            <p>Schedule a consultation to discuss your customs consolidation needs.</p>
+            <form onsubmit="submitContact(event)">
+                <input type="text" placeholder="Your name" required>
+                <input type="email" placeholder="Email address" required>
+                <input type="tel" placeholder="Phone number" required>
+                <textarea placeholder="Tell us about your customs consolidation needs..." required></textarea>
+                <button type="submit">Schedule Call</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Consolidation Form Modal -->
+    <div class="consolidation-modal" id="consolidationModal">
+        <div class="consolidation-form">
+            <button class="close-modal" onclick="closeConsolidationForm()">&times;</button>
+            <h2>Consolidation Assessment Form</h2>
+            <p>Help us understand your shipping needs to design the perfect consolidation solution.</p>
+            
+            <form onsubmit="submitConsolidationForm(event)" id="consolidationForm">
+                <!-- Section 1: Company Information -->
+                <div class="form-section">
+                    <h3>Section 1: Company Information</h3>
+                    <div class="form-row">
+                        <input type="text" name="companyName" placeholder="Company Name" required>
+                        <input type="text" name="contactName" placeholder="Contact Name" required>
+                    </div>
+                    <div class="form-row">
+                        <input type="email" name="email" placeholder="Email" required>
+                        <input type="tel" name="phone" placeholder="Phone" required>
+                    </div>
+                    <textarea name="businessAddress" placeholder="Business Address" required></textarea>
+                </div>
+
+                <!-- Section 2: Shipment Volume & Frequency -->
+                <div class="form-section">
+                    <h3>Section 2: Shipment Volume & Frequency</h3>
+                    <div class="form-row">
+                        <input type="text" name="avgShipments" placeholder="Average Shipments per Month" required>
+                        <input type="text" name="shipmentSize" placeholder="Typical Shipment Size (units or cartons)" required>
+                    </div>
+                    <textarea name="productsImported" placeholder="Products Imported" required></textarea>
+                    <textarea name="keySuppliers" placeholder="Key Suppliers (list names & countries)" required></textarea>
+                </div>
+
+                <!-- Section 3: Current Shipping Costs -->
+                <div class="form-section">
+                    <h3>Section 3: Current Shipping Costs</h3>
+                    <div class="form-row">
+                        <input type="text" name="avgCost" placeholder="Average Cost per Shipment" required>
+                        <input type="text" name="carriers" placeholder="Carrier(s) Used" required>
+                    </div>
+                    <div class="form-row">
+                        <input type="text" name="serviceLevels" placeholder="Service Levels Used (Air, Ocean, Express)" required>
+                        <input type="text" name="surcharges" placeholder="Typical Surcharges (fuel, handling, etc.)" required>
+                    </div>
+                </div>
+
+                <!-- Section 4: Supplier Geography -->
+                <div class="form-section">
+                    <h3>Section 4: Supplier Geography</h3>
+                    <textarea name="supplierLocations" placeholder="Supplier Locations (city & country)" required></textarea>
+                    <div class="checkbox-group">
+                        <label>Do suppliers already ship to a central warehouse?</label>
+                        <div class="checkbox-options">
+                            <label><input type="radio" name="centralWarehouse" value="Yes"> Yes</label>
+                            <label><input type="radio" name="centralWarehouse" value="No"> No</label>
+                        </div>
+                    </div>
+                    <input type="text" name="preferredPorts" placeholder="Preferred import ports (if any)">
+                </div>
+
+                <!-- Section 5: Timing Flexibility -->
+                <div class="form-section">
+                    <h3>Section 5: Timing Flexibility</h3>
+                    <textarea name="oceanShipments" placeholder="Which shipments can wait 30+ days (ocean)?" required></textarea>
+                    <textarea name="expressShipments" placeholder="Which shipments require <7 days (air/express)?" required></textarea>
+                    <input type="text" name="seasonalPeriods" placeholder="Seasonal/peak shipping periods">
+                </div>
+
+                <!-- Section 6: Product Requirements -->
+                <div class="form-section">
+                    <h3>Section 6: Product Requirements</h3>
+                    <input type="text" name="hsCodes" placeholder="HS Codes (if known)">
+                    <input type="text" name="specialHandling" placeholder="Special Handling (Hazmat, food-grade, temperature control)">
+                    <div class="checkbox-group">
+                        <label>Can products co-load with others?</label>
+                        <div class="checkbox-options">
+                            <label><input type="radio" name="coLoad" value="Yes"> Yes</label>
+                            <label><input type="radio" name="coLoad" value="No"> No</label>
+                        </div>
+                    </div>
+                    <textarea name="restrictions" placeholder="Restrictions"></textarea>
+                </div>
+
+                <!-- Section 7: Goals & Priorities -->
+                <div class="form-section">
+                    <h3>Section 7: Goals & Priorities</h3>
+                    <div class="checkbox-group">
+                        <label>What is your top priority?</label>
+                        <div class="checkbox-options">
+                            <label><input type="radio" name="topPriority" value="Lower costs"> Lower costs</label>
+                            <label><input type="radio" name="topPriority" value="Faster transit times"> Faster transit times</label>
+                            <label><input type="radio" name="topPriority" value="Smoother supplier coordination"> Smoother supplier coordination</label>
+                            <label><input type="radio" name="topPriority" value="Compliance/accuracy"> Compliance/accuracy</label>
+                        </div>
+                    </div>
+                    <textarea name="otherGoals" placeholder="Other goals"></textarea>
+                </div>
+
+                <!-- Section 8: Supporting Documents -->
+                <div class="form-section">
+                    <h3>Section 8: Supporting Documents</h3>
+                    <p>Please attach or provide recent:</p>
+                    <div class="document-checklist">
+                        <label><input type="checkbox" name="documents[]" value="Carrier invoices or bills of lading"> Carrier invoices or bills of lading</label>
+                        <label><input type="checkbox" name="documents[]" value="Supplier lists"> Supplier lists</label>
+                        <label><input type="checkbox" name="documents[]" value="Product/HTS documentation"> Product/HTS documentation</label>
+                    </div>
+                    <textarea name="additionalInfo" placeholder="Additional information or comments"></textarea>
+                </div>
+
+                <button type="submit" class="submit-button">Submit Consolidation Assessment</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+
+        // Contact Modal Functions
+        function openContactModal() {
+            document.getElementById('contactModal').classList.add('active');
+        }
+
+        function closeContactModal() {
+            document.getElementById('contactModal').classList.remove('active');
+        }
+
+        function submitContact(event) {
+            event.preventDefault();
+            alert('Thank you for your interest! We will contact you soon to schedule your call.');
+            closeContactModal();
+        }
+
+        // Consolidation Form Functions
+        function openConsolidationForm() {
+            document.getElementById('consolidationModal').classList.add('active');
+        }
+
+        function closeConsolidationForm() {
+            document.getElementById('consolidationModal').classList.remove('active');
+        }
+
+        function submitConsolidationForm(event) {
+            event.preventDefault();
+            
+            // Collect form data
+            const formData = new FormData(event.target);
+            const data = {};
+            
+            // Get all form fields
+            for (let [key, value] of formData.entries()) {
+                if (data[key]) {
+                    // Handle multiple values (like checkboxes)
+                    if (Array.isArray(data[key])) {
+                        data[key].push(value);
+                    } else {
+                        data[key] = [data[key], value];
+                    }
+                } else {
+                    data[key] = value;
+                }
+            }
+            
+            // Format the email content
+            const emailContent = `
+CONSOLIDATION ASSESSMENT FORM SUBMISSION
+
+Section 1: Company Information
+Company Name: ${data.companyName || 'N/A'}
+Contact Name: ${data.contactName || 'N/A'}
+Email: ${data.email || 'N/A'}
+Phone: ${data.phone || 'N/A'}
+Business Address: ${data.businessAddress || 'N/A'}
+
+Section 2: Shipment Volume & Frequency
+Average Shipments per Month: ${data.avgShipments || 'N/A'}
+Typical Shipment Size: ${data.shipmentSize || 'N/A'}
+Products Imported: ${data.productsImported || 'N/A'}
+Key Suppliers: ${data.keySuppliers || 'N/A'}
+
+Section 3: Current Shipping Costs
+Average Cost per Shipment: ${data.avgCost || 'N/A'}
+Carrier(s) Used: ${data.carriers || 'N/A'}
+Service Levels Used: ${data.serviceLevels || 'N/A'}
+Typical Surcharges: ${data.surcharges || 'N/A'}
+
+Section 4: Supplier Geography
+Supplier Locations: ${data.supplierLocations || 'N/A'}
+Central Warehouse: ${data.centralWarehouse || 'N/A'}
+Preferred Import Ports: ${data.preferredPorts || 'N/A'}
+
+Section 5: Timing Flexibility
+Ocean Shipments (30+ days): ${data.oceanShipments || 'N/A'}
+Express Shipments (<7 days): ${data.expressShipments || 'N/A'}
+Seasonal/Peak Periods: ${data.seasonalPeriods || 'N/A'}
+
+Section 6: Product Requirements
+HS Codes: ${data.hsCodes || 'N/A'}
+Special Handling: ${data.specialHandling || 'N/A'}
+Can Co-load: ${data.coLoad || 'N/A'}
+Restrictions: ${data.restrictions || 'N/A'}
+
+Section 7: Goals & Priorities
+Top Priority: ${data.topPriority || 'N/A'}
+Other Goals: ${data.otherGoals || 'N/A'}
+
+Section 8: Supporting Documents
+Documents to Provide: ${Array.isArray(data.documents) ? data.documents.join(', ') : data.documents || 'N/A'}
+Additional Information: ${data.additionalInfo || 'N/A'}
+
+---
+Submitted on: ${new Date().toLocaleString()}
+            `;
+            
+            // Create mailto link
+            const subject = encodeURIComponent('Consolidation Assessment Form Submission');
+            const body = encodeURIComponent(emailContent);
+            const mailtoLink = `mailto:joshjackman@de-minimis.ai?subject=${subject}&body=${body}`;
+            
+            // Open email client
+            window.location.href = mailtoLink;
+            
+            // Show success message
+            alert('Thank you for your detailed assessment! Your email client should open with a pre-filled message. Please send the email to complete your submission.');
+            closeConsolidationForm();
+        }
+
+        // Close modals when clicking outside
+        document.addEventListener('click', function(event) {
+            if (event.target.classList.contains('contact-modal')) {
+                closeContactModal();
+            }
+            if (event.target.classList.contains('consolidation-modal')) {
+                closeConsolidationForm();
+            }
+        });
+
+        // Close modals with Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeContactModal();
+                closeConsolidationForm();
+            }
+        });
+
+        // Carousel Functionality
+        let currentSlide = 0;
+        const totalSlides = 6;
+        let autoRotateInterval;
+
+        function updateCarousel() {
+            const track = document.getElementById('carouselTrack');
+            const items = document.querySelectorAll('.carousel-item');
+            const indicators = document.querySelectorAll('.indicator');
+
+            // Update track position
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+            // Update active states
+            items.forEach((item, index) => {
+                item.classList.toggle('active', index === currentSlide);
+            });
+
+            indicators.forEach((indicator, index) => {
+                indicator.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        function changeSlide(direction) {
+            currentSlide += direction;
+            
+            // Loop around
+            if (currentSlide >= totalSlides) {
+                currentSlide = 0;
+            } else if (currentSlide < 0) {
+                currentSlide = totalSlides - 1;
+            }
+            
+            updateCarousel();
+            resetAutoRotate();
+        }
+
+        function goToSlide(slideIndex) {
+            currentSlide = slideIndex;
+            updateCarousel();
+            resetAutoRotate();
+        }
+
+        function startAutoRotate() {
+            autoRotateInterval = setInterval(() => {
+                changeSlide(1);
+            }, 8000); // Auto-rotate every 8 seconds
+        }
+
+        function stopAutoRotate() {
+            clearInterval(autoRotateInterval);
+        }
+
+        function resetAutoRotate() {
+            stopAutoRotate();
+            startAutoRotate();
+        }
+
+        // Touch/Swipe support
+        let startX = 0;
+        let endX = 0;
+
+        function handleTouchStart(e) {
+            startX = e.touches[0].clientX;
+        }
+
+        function handleTouchEnd(e) {
+            endX = e.changedTouches[0].clientX;
+            handleSwipe();
+        }
+
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            const diff = startX - endX;
+
+            if (Math.abs(diff) > swipeThreshold) {
+                if (diff > 0) {
+                    changeSlide(1); // Swipe left - next slide
+                } else {
+                    changeSlide(-1); // Swipe right - previous slide
+                }
+            }
+        }
+
+        // Keyboard navigation
+        function handleKeyPress(e) {
+            if (e.key === 'ArrowLeft') {
+                changeSlide(-1);
+            } else if (e.key === 'ArrowRight') {
+                changeSlide(1);
+            }
+        }
+
+        // Initialize carousel when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCarousel();
+            startAutoRotate();
+
+            // Add event listeners
+            const carouselWrapper = document.querySelector('.carousel-wrapper');
+            carouselWrapper.addEventListener('touchstart', handleTouchStart, { passive: true });
+            carouselWrapper.addEventListener('touchend', handleTouchEnd, { passive: true });
+            document.addEventListener('keydown', handleKeyPress);
+
+            // Pause auto-rotate on hover
+            carouselWrapper.addEventListener('mouseenter', stopAutoRotate);
+            carouselWrapper.addEventListener('mouseleave', startAutoRotate);
+        });
+    </script>
+</body>
+</html>
